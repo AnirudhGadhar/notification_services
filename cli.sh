@@ -79,8 +79,8 @@ for pid in pids:
     fi
 
     echo "Starting server at $BASE_URL..."
-    if [ -x ./run.sh ]; then
-        (./run.sh > /tmp/notification-service.log 2>&1 &)
+    if [ -x ./start_server.sh ]; then
+        (./start_server.sh > /tmp/notification-service.log 2>&1 &)
     else
         (venv/bin/uvicorn app.main:app --reload --reload-dir app --host 127.0.0.1 --port "$PORT" > /tmp/notification-service.log 2>&1 &)
     fi

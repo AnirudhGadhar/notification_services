@@ -1,10 +1,8 @@
-from app.providers.azure_provider import (
-    AzureEmailProvider,
-    AzureSMSProvider,
-    AzureWhatsAppProvider,
-)
+from app.providers.azure_email import AzureEmailProvider
+from app.providers.azure_sms import AzureSMSProvider
+from app.providers.azure_whatsapp import AzureWhatsAppProvider
 from app.providers.base import NotificationProvider
-from app.schemas import Channel
+from app.models import Channel
 
 _PROVIDERS = {
     Channel.whatsapp: AzureWhatsAppProvider,

@@ -1,9 +1,10 @@
+import hmac
 import logging
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.config import get_settings
+from app.settings import get_settings
 from app.database import init_db
 from app.routers.notifications import router as notifications_router
 
@@ -17,10 +18,26 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# Paths that never require an API key (health probes, interactive docs).
+_PUBLIC_PATHS = {"/health", "/docs", "/redoc", "/openapi.json"}
+
+
+@app.middleware("http")
+async def api_key_auth(request: Request, call_next):
+    if settings.AUTH_ENABLED and request.url.path not in _PUBLIC_PATHS:
+        provided = request.headers.get("X-API-Key", "")
+        if not settings.AUTH_API_KEY or not hmac.compare_digest(provided, settings.AUTH_API_KEY):
+            return JSONResponse(status_code=401, content={"detail": "Invalid or missing X-API-Key header."})
+    return await call_next(request)
+
 
 @app.on_event("startup")
 def on_startup() -> None:
     init_db()
+    if settings.AUTH_ENABLED and (not settings.AUTH_API_KEY or "change-me" in settings.AUTH_API_KEY):
+        logging.getLogger("app").warning(
+            "AUTH_ENABLED=true but AUTH_API_KEY is unset/placeholder - set a real secret in .env"
+        )
 
 
 @app.exception_handler(Exception)

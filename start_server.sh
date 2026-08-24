@@ -9,7 +9,7 @@
 # - On WSL, projects under /mnt/c live on a 9p mount where inotify fails with
 #   "Cannot allocate memory (os error 12)". WATCHFILES_FORCE_POLLING switches
 #   watchfiles to a polling watcher that works reliably on 9p.
-# - USE_RELOAD=1 enables auto-reload for development. The CLI (notification_service.py)
+# - USE_RELOAD=1 enables auto-reload for development. The CLI (notification_cli.py)
 #   starts the server WITHOUT reload: polling watchers on the 9p mount cause
 #   heavy disk I/O that makes WSL2 appear frozen.
 set -euo pipefail

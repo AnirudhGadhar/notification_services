@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @media only screen and (max-width: 620px) {
+    .container { width: 100% !important; }
+    .stack-pad { padding-left: 14px !important; padding-right: 14px !important; }
+    .row-title { font-size: 20px !important; }
+    .btn { width: 100% !important; text-align: center !important; }
+    table.details { font-size: 12px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f5f7;padding:16px 8px;">
+    <tr><td align="center">
+      <table role="presentation" class="container" width="640" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border:1px solid #e0e0e0;max-width:640px;width:100%;table-layout:fixed;">
+
+        <tr><td style="height:8px;background-color:#188038;font-size:0;line-height:0;">&nbsp;</td></tr>
+
+        <tr><td class="stack-pad" style="padding:24px 28px 18px 28px;text-align:center;">
+          <div style="font-size:30px;">🎉</div>
+          <div style="color:#188038;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;">Tribera Offer</div>
+          <div class="row-title" style="color:#202124;font-size:26px;font-weight:bold;margin-top:8px;">Congratulations, {{candidate_name}}!</div>
+          <div class="compact-val" style="color:#5f6368;font-size:14px;margin-top:8px;line-height:1.6;">
+            You have been selected for <strong>{{role}}</strong> at <strong>{{customer}}</strong>.
+          </div>
+        </td></tr>
+
+        <tr><td class="stack-pad" style="padding:8px 28px 4px 28px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#e6f4ea;border-radius:10px;">
+            <tr><td align="center" style="padding:16px;">
+              <a href="{{offer_url}}" class="btn" style="display:inline-block;background-color:#188038;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:12px 26px;border-radius:4px;">View / Accept Offer</a>
+              <div style="color:#5f6368;font-size:11px;margin-top:10px;">Offer valid until {{offer_valid_till}}</div>
+            </td></tr>
+          </table>
+        </td></tr>
+
+        <tr><td class="stack-pad" style="padding:14px 28px 0 28px;">
+          <div style="color:#80868b;font-size:10px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;padding-bottom:6px;">Offer Summary</div>
+          <table role="presentation" class="details" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ececec;font-size:13px;color:#202124;table-layout:fixed;">
+            <tr><td width="42%" style="padding:10px 0;border-bottom:1px solid #ececec;"><strong>Role:</strong></td><td style="padding:10px 0;border-bottom:1px solid #ececec;word-break:break-word;">{{role}}</td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #ececec;"><strong>Company:</strong></td><td style="padding:10px 0;border-bottom:1px solid #ececec;word-break:break-word;">{{customer}}</td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #ececec;"><strong>Location:</strong></td><td style="padding:10px 0;border-bottom:1px solid #ececec;word-break:break-word;">{{location}}</td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #ececec;"><strong>Compensation:</strong></td><td style="padding:10px 0;border-bottom:1px solid #ececec;word-break:break-word;">{{ctc}}</td></tr>
+            <tr><td style="padding:10px 0;"><strong>Joining Date:</strong></td><td style="padding:10px 0;word-break:break-word;">{{joining_date}}</td></tr>
+          </table>
+        </td></tr>
+
+        <tr><td class="stack-pad" style="padding:16px 28px 0 28px;">
+          <div style="background-color:#fafbfc;border:1px solid #ececec;border-radius:6px;padding:12px 16px;color:#374151;font-size:13px;line-height:1.7;word-break:break-word;">{{body}}</div>
+        </td></tr>
+
+        <tr><td class="stack-pad" style="padding:16px 28px 28px 28px;color:#9ca3af;font-size:12px;line-height:1.6;">
+          Have questions about your offer? Contact {{hr_name}} ({{hr_phone}}).
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
